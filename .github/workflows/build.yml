@@ -65,7 +65,7 @@ jobs:
           mv /tmp/templates/templates "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono"
 
       - name: Import project resources
-        run: "$HOME/godot/godot" --headless --import
+        run: '"$HOME/godot/godot" --headless --import'
 
       - name: Create output directory
         run: mkdir -p build
