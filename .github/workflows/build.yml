@@ -49,30 +49,30 @@ jobs:
       - name: Download Godot Mono editor
         if: steps.cache-godot.outputs.cache-hit != 'true'
         run: |
-          mkdir -p ~/godot
+          mkdir -p "$HOME/godot"
           curl -L "$GODOT_MONO_URL" -o /tmp/godot.zip
-          unzip -q /tmp/godot.zip -d ~/godot
-          GODOT_BIN=$(find ~/godot -maxdepth 2 -iname "Godot_v*" -type f)
+          unzip -q /tmp/godot.zip -d "$HOME/godot"
+          GODOT_BIN=$(find "$HOME/godot" -maxdepth 2 -iname "Godot_v*" -type f)
           chmod +x "$GODOT_BIN"
-          ln -s "$GODOT_BIN" ~/godot/godot
+          ln -s "$GODOT_BIN" "$HOME/godot/godot"
 
       - name: Download export templates
         if: steps.cache-godot.outputs.cache-hit != 'true'
         run: |
-          mkdir -p ~/.local/share/godot/export_templates
+          mkdir -p "$HOME/.local/share/godot/export_templates"
           curl -L "$EXPORT_TEMPLATES_URL" -o /tmp/templates.tpz
           unzip -q /tmp/templates.tpz -d /tmp/templates
-          mv /tmp/templates/templates "~/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono"
+          mv /tmp/templates/templates "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono"
 
       - name: Import project resources
-        run: ~/godot/godot --headless --import
+        run: "$HOME/godot/godot" --headless --import
 
       - name: Create output directory
         run: mkdir -p build
 
       - name: Export "${{ matrix.preset }}"
         run: >
-          ~/godot/godot --headless --export-release "${{ matrix.preset }}"
+          "$HOME/godot/godot" --headless --export-release "${{ matrix.preset }}"
           "build/${{ matrix.output }}"
 
       - name: Upload artifact
