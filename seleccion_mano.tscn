@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://c8cldp2kl1o43"]
+
+[ext_resource type="Script" uid="uid://cg1jcwxra34pr" path="res://seleccion_mano.gd" id="1_8kqu4"]
+[ext_resource type="Texture2D" uid="uid://cx6r80iuk4gw5" path="res://spritesheet_manos.png" id="2_e553i"]
+[ext_resource type="Texture2D" uid="uid://dlmvqpvlfo0b4" path="res://fondo_juego.png" id="3_wsc80"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yywop"]
+atlas = ExtResource("2_e553i")
+region = Rect2(72.61485, 416.15353, 259.17963, 309.84634)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e553i"]
+atlas = ExtResource("2_e553i")
+region = Rect2(74.56355, 61.486626, 249.43608, 296.20532)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsc80"]
+atlas = ExtResource("2_e553i")
+region = Rect2(819.8718, 468.1282, 194.87183, 253.33334)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vi105"]
+atlas = ExtResource("3_wsc80")
+
+[node name="Control" type="Control" unique_id=288049583]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8kqu4")
+
+[node name="Label" type="Label" parent="." unique_id=167112753]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 46.0
+offset_right = 595.0
+offset_bottom = 117.0
+scale = Vector2(1.9425098, 1.8402865)
+text = "Selecciona una mano"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescripcionLabel" type="Label" parent="." unique_id=1823983190]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 167.0
+offset_right = 448.0
+offset_bottom = 190.0
+
+[node name="BtnAsistencia" type="Button" parent="." unique_id=1705341400]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 251.00002
+offset_right = 439.0
+offset_bottom = 568.0
+scale = Vector2(0.6866948, 0.8052517)
+text = "Mano de Asistencia"
+icon = SubResource("AtlasTexture_yywop")
+icon_alignment = 1
+
+[node name="BtnNormal" type="Button" parent="." unique_id=91365177]
+layout_mode = 0
+offset_left = 452.00003
+offset_top = 247.0
+offset_right = 709.0
+offset_bottom = 551.0
+scale = Vector2(0.7440808, 0.8585768)
+text = "Mano Normal"
+icon = SubResource("AtlasTexture_e553i")
+icon_alignment = 1
+
+[node name="BtnFuerte" type="Button" parent="." unique_id=226246797]
+layout_mode = 0
+offset_left = 749.0
+offset_top = 248.0
+offset_right = 951.0
+offset_bottom = 509.0
+text = "Mano Fuerte"
+icon = SubResource("AtlasTexture_wsc80")
+icon_alignment = 1
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=727862157]
+z_index = -2
+layout_mode = 0
+offset_right = 1408.0
+offset_bottom = 768.0
+scale = Vector2(0.88117117, 0.90735805)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_vi105")
+
+[connection signal="pressed" from="BtnAsistencia" to="." method="_on_btn_asistencia_pressed"]
+[connection signal="pressed" from="BtnNormal" to="." method="_on_btn_normal_pressed"]
+[connection signal="pressed" from="BtnFuerte" to="." method="_on_btn_fuerte_pressed"]

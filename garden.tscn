@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://34e7ia4oftn2"]
+
+[ext_resource type="Texture2D" uid="uid://bdb4wffrmvvvj" path="res://flor_dorada.png" id="1_m30i6"]
+[ext_resource type="PackedScene" uid="uid://q03li66wi1aj" path="res://bicho.tscn" id="2_2vcl1"]
+[ext_resource type="Script" uid="uid://etrgut4kyohq" path="res://Flor.gd" id="3_gc0xh"]
+[ext_resource type="AudioStream" uid="uid://cl4vapcsvcmqr" path="res://musica_game_over.mp3" id="4_mnshv"]
+[ext_resource type="AudioStream" uid="uid://2efvwsyb3fkk" path="res://musica_juego.mp3" id="4_pvuiw"]
+[ext_resource type="Texture2D" uid="uid://bjn4hxf7lpcok" path="res://pantalla_game_over.png" id="4_qb2l5"]
+[ext_resource type="Script" uid="uid://bm10euxj05a75" path="res://spawner_bichos.gd" id="5_i01nk"]
+[ext_resource type="Script" uid="uid://rphaq5aj8asb" path="res://contadorpuntos.gd" id="5_sdfy2"]
+[ext_resource type="Script" uid="uid://dedh806t2bqv8" path="res://barra_botiquin.gd" id="6_ago6t"]
+[ext_resource type="Texture2D" uid="uid://cjoy2acqcfg22" path="res://spritesheet_bichos.png" id="7_yajlf"]
+[ext_resource type="Texture2D" uid="uid://dlmvqpvlfo0b4" path="res://fondo_juego.png" id="8_rje30"]
+[ext_resource type="PackedScene" uid="uid://died0qbin7ult" path="res://BichoBlanco.tscn" id="9_j2q2a"]
+[ext_resource type="Texture2D" uid="uid://4o5ab0o1e6xk" path="res://fondo_pausa.png" id="9_mlbg8"]
+[ext_resource type="Script" uid="uid://bjbg1ls7qjdcq" path="res://panel_pausa.gd" id="10_55p0u"]
+[ext_resource type="Texture2D" uid="uid://bxttn3t08bos" path="res://icono_engranaje.png" id="11_gear"]
+[ext_resource type="PackedScene" uid="uid://bodayoxfiq7st" path="res://escarabajo.tscn" id="13_wr2o1"]
+[ext_resource type="PackedScene" uid="uid://00it1ocv2y1u" path="res://EscarabajoMutante.tscn" id="14_pvuiw"]
+[ext_resource type="Texture2D" uid="uid://b067m3i8nf3pg" path="res://panel_puntaje.png" id="17_6m3kv"]
+[ext_resource type="Texture2D" uid="uid://dug3b6x250gn7" path="res://marco_decorativo.png" id="18_marco"]
+[ext_resource type="Texture2D" uid="uid://darl4nbrj0qc3" path="res://boton_reintentar.png" id="19_reintentar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vcl1"]
+size = Vector2(229.3146, 482.9792)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i01nk"]
+atlas = ExtResource("4_qb2l5")
+region = Rect2(68.77536, 48.707825, 1259.1444, 667.2994)
+
+[sub_resource type="LabelSettings" id="LabelSettings_record"]
+font_size = 36
+font_color = Color(1, 0.85, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6m3kv"]
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_pvuiw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2q2a"]
+atlas = ExtResource("7_yajlf")
+region = Rect2(44.19464, 273.00934, 182.20508, 218.64612)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noypi"]
+atlas = ExtResource("17_6m3kv")
+region = Rect2(268.55286, 65.120514, 861.6416, 610.56714)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnshv"]
+atlas = ExtResource("8_rje30")
+region = Rect2(0, 0, 1309.993, 771.883)
+
+[node name="Node2D" type="Node2D" unique_id=1053582436]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1745451733]
+position = Vector2(558.09656, 463.92322)
+scale = Vector2(0.62795824, 0.76607865)
+script = ExtResource("3_gc0xh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1354599102]
+position = Vector2(3.031189, 0.100097656)
+shape = SubResource("RectangleShape2D_2vcl1")
+
+[node name="FlorDorada" type="Sprite2D" parent="Area2D" unique_id=545384245]
+texture = ExtResource("1_m30i6")
+region_enabled = true
+region_rect = Rect2(548.75, 146.625, 315, 488.25)
+
+[node name="MarcoBarraVida" type="TextureRect" parent="Area2D" unique_id=147826235]
+offset_left = -893.5254
+offset_top = -618.63513
+offset_right = 171.47461
+offset_bottom = 149.36487
+scale = Vector2(1.2828921, 0.2733788)
+mouse_filter = 2
+texture = ExtResource("18_marco")
+stretch_mode = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="Area2D" unique_id=147826234]
+offset_left = -422.1563
+offset_top = -558.5891
+offset_right = 402.73932
+offset_bottom = -472.4361
+max_value = 500.0
+value = 500.0
+
+[node name="MusicaGameOver" type="AudioStreamPlayer" parent="Area2D" unique_id=1194161757]
+stream = ExtResource("4_mnshv")
+parameters/looping = true
+
+[node name="MusicaJuego" type="AudioStreamPlayer" parent="Area2D" unique_id=241499209]
+stream = ExtResource("4_pvuiw")
+parameters/looping = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1697979992]
+
+[node name="PantallaGameOver" type="TextureRect" parent="CanvasLayer" unique_id=1015312277]
+visible = false
+z_index = 2
+offset_left = -5.0
+offset_right = 1258.3679
+offset_bottom = 669.0519
+scale = Vector2(0.9157647, 0.97471225)
+texture = SubResource("AtlasTexture_i01nk")
+
+[node name="LabelRecord" type="Label" parent="CanvasLayer/PantallaGameOver" unique_id=334412801]
+visible = false
+z_index = 13
+layout_mode = 0
+offset_left = 130.0
+offset_top = 415.0
+offset_right = 1130.0
+offset_bottom = 465.0
+text = "RECORD: 0"
+label_settings = SubResource("LabelSettings_record")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 0
+clip_text = true
+
+[node name="BotonReintentar" type="TextureButton" parent="CanvasLayer/PantallaGameOver" unique_id=258356928]
+visible = false
+z_index = 13
+layout_mode = 0
+offset_left = 413.86182
+offset_top = 243.14867
+offset_right = 967.8618
+offset_bottom = 438.14868
+scale = Vector2(0.8272579, 0.5967303)
+texture_normal = ExtResource("19_reintentar")
+stretch_mode = 5
+
+[node name="Contadorpuntos" type="Label" parent="CanvasLayer" unique_id=295551640]
+z_index = 5
+offset_left = 443.99997
+offset_top = 152.0
+offset_right = 499.47714
+offset_bottom = 177.01404
+scale = Vector2(2.5110016, 1.2675121)
+label_settings = SubResource("LabelSettings_6m3kv")
+script = ExtResource("5_sdfy2")
+
+[node name="LabelMultiplicador" type="Label" parent="CanvasLayer/Contadorpuntos" unique_id=1703220372]
+layout_mode = 0
+offset_left = 7.1684675
+offset_top = 63.904713
+offset_right = 47.16847
+offset_bottom = 86.90471
+label_settings = SubResource("LabelSettings_pvuiw")
+vertical_alignment = 1
+
+[node name="BarraBotiquin" type="ProgressBar" parent="CanvasLayer" unique_id=1018828970]
+offset_left = 19.0
+offset_top = 581.0
+offset_right = 106.0
+offset_bottom = 629.0
+script = ExtResource("6_ago6t")
+
+[node name="SprayCurativo" type="TextureRect" parent="CanvasLayer" unique_id=825741281]
+offset_left = 24.0
+offset_top = 468.0
+offset_right = 206.0
+offset_bottom = 686.0
+scale = Vector2(0.41645896, 0.4987404)
+texture = SubResource("AtlasTexture_j2q2a")
+
+[node name="BotonPausa" type="TextureButton" parent="CanvasLayer" unique_id=732401743]
+process_mode = 3
+z_index = 16
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 70.0
+offset_bottom = 70.0
+scale = Vector2(0.26855382, 0.27359396)
+texture_normal = ExtResource("11_gear")
+stretch_mode = 5
+
+[node name="PanelPausa" type="TextureRect" parent="CanvasLayer" unique_id=732401742]
+process_mode = 3
+visible = false
+z_index = 15
+offset_left = -5.000002
+offset_top = -12.999999
+offset_right = 1403.0
+offset_bottom = 755.0
+scale = Vector2(0.8445328, 0.85228044)
+mouse_filter = 2
+texture = ExtResource("9_mlbg8")
+script = ExtResource("10_55p0u")
+
+[node name="MarcoPuntaje" type="TextureRect" parent="CanvasLayer" unique_id=959798900]
+visible = false
+z_index = 3
+offset_left = 115.0
+offset_top = 377.0
+offset_right = 1180.0
+offset_bottom = 1145.0
+scale = Vector2(0.6544037, 0.15121984)
+mouse_filter = 2
+texture = ExtResource("18_marco")
+stretch_mode = 3
+
+[node name="ImagenPuntaje" type="TextureRect" parent="CanvasLayer" unique_id=959798987]
+z_index = 4
+offset_left = 322.0
+offset_top = 79.0
+offset_right = 1183.0
+offset_bottom = 689.0
+scale = Vector2(0.5591886, 0.36145604)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_noypi")
+
+[node name="SpawnerBichos" type="Node2D" parent="." unique_id=1808745604]
+position = Vector2(1330, 631)
+script = ExtResource("5_i01nk")
+bicho_rojo = ExtResource("2_2vcl1")
+bicho_blanco = ExtResource("9_j2q2a")
+escarabajo = ExtResource("13_wr2o1")
+escarabajo_mutante = ExtResource("14_pvuiw")
+
+[node name="TimerSpawn" type="Timer" parent="SpawnerBichos" unique_id=1813093583]
+wait_time = 1.5
+autostart = true
+
+[node name="FondoJuego" type="TextureRect" parent="." unique_id=1109170384]
+z_index = -1
+offset_left = -5.0
+offset_top = -3.0
+offset_right = 1304.0
+offset_bottom = 768.0
+scale = Vector2(0.8861529, 0.84261465)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_mnshv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=791431277]
+position = Vector2(576, 324)
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]
+[connection signal="pressed" from="CanvasLayer/PantallaGameOver/BotonReintentar" to="Area2D" method="_on_boton_reintentar_pressed"]
+[connection signal="pressed" from="CanvasLayer/BotonPausa" to="CanvasLayer/PanelPausa" method="_on_boton_pausa_pressed"]
+[connection signal="timeout" from="SpawnerBichos/TimerSpawn" to="SpawnerBichos" method="_on_timer_spawn_timeout"]

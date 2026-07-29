@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://00it1ocv2y1u"]
+
+[ext_resource type="Script" uid="uid://d2yoejcohxmbx" path="res://escarabajo_mutante.gd" id="1_ea7yu"]
+[ext_resource type="Texture2D" uid="uid://cjoy2acqcfg22" path="res://spritesheet_bichos.png" id="2_nxkk8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mek05"]
+size = Vector2(186, 103)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ea7yu"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 150.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 98, 0)
+scale_min = 4.0
+scale_max = 10.0
+color = Color(0, 0.9647059, 0.28627452, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ea7yu"]
+size = Vector2(185.5, 103)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=837211974]
+z_index = 1
+input_pickable = true
+script = ExtResource("1_ea7yu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=706700145]
+position = Vector2(461.25, 227)
+scale = Vector2(0.42655373, 0.37096766)
+texture = ExtResource("2_nxkk8")
+region_enabled = true
+region_rect = Rect2(904.84595, 216.7948, 465.74353, 310.7052)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=720863544]
+position = Vector2(459, 226.5)
+shape = SubResource("RectangleShape2D_mek05")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="CollisionShape2D" unique_id=310517644]
+position = Vector2(2, 3.5)
+emitting = false
+amount = 40
+lifetime = 0.65
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ea7yu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1741653089]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1938443108]
+position = Vector2(459.25, 226.5)
+shape = SubResource("RectangleShape2D_ea7yu")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

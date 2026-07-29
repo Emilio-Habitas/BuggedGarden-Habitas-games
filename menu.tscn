@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://0omm1lbrweq8"]
+
+[ext_resource type="Texture2D" uid="uid://d1wmp8m8icctb" path="res://logo_bugged_garden.png" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://b1j1xy72y52qu" path="res://menu.gd" id="1_ouk20"]
+[ext_resource type="PackedScene" uid="uid://q03li66wi1aj" path="res://bicho.tscn" id="2_kk3ma"]
+[ext_resource type="AudioStream" uid="uid://bpmlhhkp7357x" path="res://musica_menu.mp3" id="3_mae5d"]
+[ext_resource type="PackedScene" uid="uid://died0qbin7ult" path="res://BichoBlanco.tscn" id="3_nrnbx"]
+[ext_resource type="Texture2D" uid="uid://58xm73ktxyvn" path="res://fondo_preview.png" id="4_4hy44"]
+[ext_resource type="PackedScene" uid="uid://bodayoxfiq7st" path="res://escarabajo.tscn" id="4_iqepy"]
+[ext_resource type="Texture2D" uid="uid://yma3mxpxirje" path="res://botones_menu.png" id="5_ytr4m"]
+[ext_resource type="Texture2D" uid="uid://bxttn3t08bos" path="res://icono_engranaje.png" id="6_gear"]
+[ext_resource type="Texture2D" uid="uid://nylb54u5elkn" path="res://Gemini_Generated_Image_6jufn46jufn46juf.png" id="7_creditos"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytr4m"]
+atlas = ExtResource("5_ytr4m")
+region = Rect2(52.276794, 28.879944, 414.9989, 157.98254)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ecwwl"]
+atlas = ExtResource("5_ytr4m")
+region = Rect2(497.45074, 46.31013, 414.049, 125.91266)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouk20"]
+atlas = ExtResource("1_lti8b")
+region = Rect2(144.25641, 75.46153, 1112.718, 615.79486)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kk3ma"]
+atlas = ExtResource("5_ytr4m")
+region = Rect2(935.9092, 43.454556, 441.81836, 135.45457)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hy44"]
+atlas = ExtResource("4_4hy44")
+region = Rect2(0, 0, 1247.4346, 779.13416)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l48gv"]
+atlas = ExtResource("5_ytr4m")
+region = Rect2(394.72916, 182.17528, 615.80444, 120.25539)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrnbx"]
+atlas = ExtResource("5_ytr4m")
+region = Rect2(156, 302, 539, 211)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqepy"]
+atlas = ExtResource("5_ytr4m")
+region = Rect2(714.72736, 306.18185, 537.2729, 203.63641)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1wq0"]
+atlas = ExtResource("5_ytr4m")
+region = Rect2(156.8074, 526.9318, 536.16565, 211.73425)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwrpx"]
+atlas = ExtResource("5_ytr4m")
+region = Rect2(715.41327, 526.0414, 596.6945, 212.65881)
+
+[node name="Control" type="Control" unique_id=1912176031]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_top = -38.0
+offset_right = -30.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ouk20")
+bicho_rojo = ExtResource("2_kk3ma")
+bicho_blanco = ExtResource("3_nrnbx")
+escarabajo = ExtResource("4_iqepy")
+
+[node name="Jugar" type="Button" parent="." unique_id=1066971720]
+editor_description = "k"
+layout_mode = 0
+offset_left = 124.0
+offset_top = 396.0
+offset_right = 546.0
+offset_bottom = 561.0
+scale = Vector2(0.5867874, 0.5179022)
+icon = SubResource("AtlasTexture_ytr4m")
+
+[node name="Salir" type="Button" parent="." unique_id=1339985582]
+layout_mode = 0
+offset_left = 834.00006
+offset_top = 404.0
+offset_right = 1256.0
+offset_bottom = 537.0
+scale = Vector2(0.51104736, 0.5303577)
+icon = SubResource("AtlasTexture_ecwwl")
+
+[node name="Titulo" type="TextureRect" parent="." unique_id=619345146]
+layout_mode = 0
+offset_left = 380.00003
+offset_top = 36.0
+offset_right = 1788.0
+offset_bottom = 804.0
+scale = Vector2(0.35379773, 0.32338735)
+texture = SubResource("AtlasTexture_ouk20")
+
+[node name="MusicaMenu" type="AudioStreamPlayer" parent="." unique_id=201787584]
+stream = ExtResource("3_mae5d")
+parameters/looping = true
+
+[node name="BotonSeleccionarDificultad" type="Button" parent="." unique_id=36862359]
+layout_mode = 0
+offset_left = 474.00006
+offset_top = 401.0
+offset_right = 923.00006
+offset_bottom = 544.0
+scale = Vector2(0.5522739, 0.536594)
+icon = SubResource("AtlasTexture_kk3ma")
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=20373236]
+show_behind_parent = true
+z_index = -2
+layout_mode = 0
+offset_left = 32.0
+offset_top = 40.0
+offset_right = 1186.0
+offset_bottom = 692.0
+scale = Vector2(0.92193633, 0.83042306)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_4hy44")
+
+[node name="SeleccionarDificultad" type="TextureRect" parent="." unique_id=224645738]
+visible = false
+layout_mode = 0
+offset_left = 313.0
+offset_top = 237.0
+offset_right = 928.0
+offset_bottom = 357.0
+texture = SubResource("AtlasTexture_l48gv")
+
+[node name="Facil" type="Button" parent="." unique_id=817302922]
+visible = false
+layout_mode = 0
+offset_left = 292.0
+offset_top = 387.0
+offset_right = 839.0
+offset_bottom = 606.0
+scale = Vector2(0.45279056, 0.49898225)
+mouse_filter = 2
+icon = SubResource("AtlasTexture_nrnbx")
+
+[node name="Normal" type="Button" parent="." unique_id=1206989664]
+visible = false
+layout_mode = 0
+offset_left = 295.0
+offset_top = 549.0
+offset_right = 840.0
+offset_bottom = 760.0
+scale = Vector2(0.45121643, 0.50904053)
+mouse_filter = 2
+icon = SubResource("AtlasTexture_iqepy")
+
+[node name="Dificil" type="Button" parent="." unique_id=1655200714]
+visible = false
+layout_mode = 0
+offset_left = 655.0
+offset_top = 388.0
+offset_right = 1199.0
+offset_bottom = 607.0
+scale = Vector2(0.4544952, 0.5165152)
+mouse_filter = 2
+icon = SubResource("AtlasTexture_h1wq0")
+
+[node name="Pesadilla" type="Button" parent="." unique_id=583093570]
+visible = false
+layout_mode = 0
+offset_left = 650.0001
+offset_top = 544.0
+offset_right = 1254.0001
+offset_bottom = 764.0
+scale = Vector2(0.45333228, 0.517642)
+mouse_filter = 2
+icon = SubResource("AtlasTexture_dwrpx")
+
+[node name="BotonCreditos" type="TextureButton" parent="." unique_id=825741300]
+z_index = 16
+layout_mode = 0
+offset_left = 40.0
+offset_top = 49.0
+offset_right = 270.0
+offset_bottom = 282.0
+scale = Vector2(0.26855382, 0.27359396)
+texture_normal = ExtResource("6_gear")
+stretch_mode = 5
+
+[node name="PanelCreditos" type="TextureRect" parent="." unique_id=825741301]
+visible = false
+z_index = 90
+layout_mode = 0
+offset_left = 30.0
+offset_top = -17.0
+offset_right = 1410.0
+offset_bottom = 735.0
+texture = ExtResource("7_creditos")
+
+[node name="LabelCreditos1" type="Label" parent="PanelCreditos" unique_id=825741302]
+z_index = 91
+layout_mode = 0
+offset_left = 210.0
+offset_top = 340.0
+offset_right = 1170.0
+offset_bottom = 400.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Desarrollado por: Emilio Navas."
+
+[node name="LabelCreditos2" type="Label" parent="PanelCreditos" unique_id=825741303]
+z_index = 91
+layout_mode = 0
+offset_left = 210.0
+offset_top = 410.0
+offset_right = 1170.0
+offset_bottom = 470.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Parte de Habitas Games, Conformado 
+por Emilio y Mario."
+
+[node name="LabelCreditos3" type="Label" parent="PanelCreditos" unique_id=825741304]
+z_index = 91
+layout_mode = 0
+offset_left = 210.0
+offset_top = 531.0
+offset_right = 1170.0
+offset_bottom = 591.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Gracias por descargar el juego, espero
+que lo hayan disfrutado."
+
+[node name="BotonCerrarCreditos" type="TextureButton" parent="PanelCreditos" unique_id=825741306]
+z_index = 92
+layout_mode = 0
+offset_left = 8.9999695
+offset_top = 67.0
+offset_right = 238.99997
+offset_bottom = 300.0
+scale = Vector2(0.26346543, 0.26374537)
+texture_normal = ExtResource("6_gear")
+stretch_mode = 5
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=833154869]
+position = Vector2(608, 365)
+
+[connection signal="pressed" from="Jugar" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="Salir" to="." method="_on_salir_pressed"]
+[connection signal="pressed" from="BotonSeleccionarDificultad" to="." method="_on_boton_seleccionar_dificultad_pressed"]
+[connection signal="pressed" from="Facil" to="." method="_on_facil_pressed"]
+[connection signal="pressed" from="Normal" to="." method="_on_normal_pressed"]
+[connection signal="pressed" from="Dificil" to="." method="_on_dificil_pressed"]
+[connection signal="pressed" from="Pesadilla" to="." method="_on_pesadilla_pressed"]
+[connection signal="pressed" from="BotonCreditos" to="." method="_on_boton_creditos_pressed"]
+[connection signal="pressed" from="PanelCreditos/BotonCerrarCreditos" to="." method="_on_boton_cerrar_creditos_pressed"]

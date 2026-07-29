@@ -1,0 +1,111 @@
+name: Build
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch: {}
+
+env:
+  GODOT_VERSION: "4.7"
+  GODOT_MONO_URL: "https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_mono_linux_x86_64.zip"
+  EXPORT_TEMPLATES_URL: "https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_mono_export_templates.tpz"
+
+jobs:
+  export:
+    name: Export ${{ matrix.preset }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: "Windows Desktop"
+            output: "Bugged garden.exe"
+            artifact: "bugged-garden-windows"
+          - preset: "Linux"
+            output: "Bugged garden.x86_64"
+            artifact: "bugged-garden-linux"
+          - preset: "macOS"
+            output: "Bugged garden.zip"
+            artifact: "bugged-garden-macos"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Cache Godot editor and export templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-mono
+
+      - name: Download Godot Mono editor
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -L "$GODOT_MONO_URL" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d ~/godot
+          GODOT_BIN=$(find ~/godot -maxdepth 2 -iname "Godot_v*" -type f)
+          chmod +x "$GODOT_BIN"
+          ln -s "$GODOT_BIN" ~/godot/godot
+
+      - name: Download export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          curl -L "$EXPORT_TEMPLATES_URL" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          mv /tmp/templates/templates "~/.local/share/godot/export_templates/${GODOT_VERSION}.stable.mono"
+
+      - name: Import project resources
+        run: ~/godot/godot --headless --import
+
+      - name: Create output directory
+        run: mkdir -p build
+
+      - name: Export "${{ matrix.preset }}"
+        run: >
+          ~/godot/godot --headless --export-release "${{ matrix.preset }}"
+          "build/${{ matrix.output }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: build/
+          if-no-files-found: error
+
+  release:
+    name: Create GitHub Release
+    needs: export
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Zip each build
+        run: |
+          cd artifacts
+          for dir in */; do
+            name="${dir%/}"
+            (cd "$name" && zip -r "../${name}.zip" .)
+          done
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*.zip
+          generate_release_notes: true

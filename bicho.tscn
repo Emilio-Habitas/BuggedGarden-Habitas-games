@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://q03li66wi1aj"]
+
+[ext_resource type="Texture2D" uid="uid://br6j868tq7h6g" path="res://spritesheet_bichos_extra.png" id="1_hui3y"]
+[ext_resource type="Script" uid="uid://cxh8e4jpq7o1f" path="res://bicho.gd" id="1_mek05"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mek05"]
+size = Vector2(74, 50.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22q28"]
+size = Vector2(73.5, 50.25)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=837211974]
+z_index = 1
+input_pickable = true
+script = ExtResource("1_mek05")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=706700145]
+position = Vector2(461.25, 227)
+scale = Vector2(0.42655373, 0.37096766)
+texture = ExtResource("1_hui3y")
+region_enabled = true
+region_rect = Rect2(637.1179, 533.64105, 177.91797, 121.73212)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=720863544]
+position = Vector2(462, 227)
+shape = SubResource("RectangleShape2D_mek05")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1196078157]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2138625360]
+position = Vector2(462.25, 226.875)
+shape = SubResource("RectangleShape2D_22q28")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
