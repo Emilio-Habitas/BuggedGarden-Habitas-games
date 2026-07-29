@@ -25,9 +25,6 @@ jobs:
           - preset: "Linux"
             output: "Bugged garden.x86_64"
             artifact: "bugged-garden-linux"
-          - preset: "macOS"
-            output: "Bugged garden.zip"
-            artifact: "bugged-garden-macos"
 
     steps:
       - name: Checkout repository
